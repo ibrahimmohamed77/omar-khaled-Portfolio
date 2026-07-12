@@ -198,3 +198,51 @@ contactCards.forEach((card, i) => {
   });
 });
 
+// WORK TICKER - يدخل من اليمين الأول، وبعدين يكمل اللوب
+const workTrack = document.getElementById('workTrack');
+
+if (workTrack) {
+  // انتظر شوية بعد تحميل الصفحة، ثم حركه لمكانه الطبيعي
+  setTimeout(() => {
+    workTrack.style.transition = 'transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1)';
+    workTrack.style.transform = 'translateX(0)';
+
+    // بعد ما يوصل مكانه، شغّل اللوب العادي
+    setTimeout(() => {
+      workTrack.style.transition = '';
+      workTrack.classList.add('entered');
+    }, 1200);
+  }, 300);
+}
+
+// REVIEWS - cards animation
+const reviewCards = document.querySelectorAll('.review-card');
+
+const reviewObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.getAttribute('data-delay') * 150;
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      reviewObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+reviewCards.forEach(card => reviewObserver.observe(card));
+
+
+// SHOWREEL - يشغل الفيديو جوا الصفحة عند الضغط على Play
+const showreelBtn = document.getElementById('showreelPlayBtn');
+const showreelVideo = document.getElementById('showreelVideo');
+
+if (showreelBtn && showreelVideo) {
+  showreelBtn.addEventListener('click', () => {
+    showreelVideo.src = showreelVideo.getAttribute('data-src');
+    showreelVideo.style.display = 'block';
+
+    document.querySelector('.showreel-img').style.display = 'none';
+    document.querySelector('.showreel-overlay').style.display = 'none';
+    document.querySelector('.showreel-caption').style.display = 'none';
+    showreelBtn.style.display = 'none';
+  });
+}
