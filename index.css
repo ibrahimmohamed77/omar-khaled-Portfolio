@@ -1339,7 +1339,7 @@ nav.scrolled { padding: 14px 60px; }
 /* =====================================================
    SELECTED WORK
 ===================================================== */
-#work {
+/* #work {
   padding: 120px 0;
   background: var(--bg);
   position: relative;
@@ -1359,10 +1359,10 @@ nav.scrolled { padding: 14px 60px; }
   padding: 0 60px;
   position: relative;
   z-index: 1;
-}
+} */
 
 /* TICKER */
-.work-ticker-wrapper {
+/* .work-ticker-wrapper {
   position: relative;
   overflow: hidden;
   margin-top: 70px;
@@ -1387,9 +1387,9 @@ nav.scrolled { padding: 14px 60px; }
 @keyframes workTickerScroll {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
+} */
 
-.work-ticker-wrapper::before,
+/* .work-ticker-wrapper::before,
 .work-ticker-wrapper::after {
   content: '';
   position: absolute;
@@ -1405,10 +1405,10 @@ nav.scrolled { padding: 14px 60px; }
 .work-ticker-wrapper::after {
   right: 0;
   background: linear-gradient(to left, var(--bg), transparent);
-}
+} */
 
 /* CARD */
-.work-card {
+/* .work-card {
   flex-shrink: 0;
   width: 400px;
   background: var(--bg2);
@@ -1419,16 +1419,27 @@ nav.scrolled { padding: 14px 60px; }
 .work-card:hover {
   border-color: var(--border);
   transform: translateY(-6px);
-}
+} */
 
 /* MEDIA */
-.work-media {
+/* .work-media {
   position: relative;
   width: 100%;
   height: 260px;
   overflow: hidden;
   background: var(--bg3);
-}
+} */
+
+
+/* .work-video-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  z-index: 5;
+} */
+
 /* خلفية مموهة تملأ الفراغ 
 .work-img-bg {
   position: absolute;
@@ -1454,7 +1465,7 @@ nav.scrolled { padding: 14px 60px; }
   transform: scale(1.03);
 }
   */
- .work-img {
+ /* .work-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1473,10 +1484,10 @@ nav.scrolled { padding: 14px 60px; }
   inset: 0;
   background: linear-gradient(180deg, rgba(6,11,18,0) 40%, rgba(6,11,18,0.75) 100%);
   pointer-events: none;
-}
+} */
 /* تعديل 3  */
  /* خلفية مموهة - بس للكارد اللي معاه كلاس card-blurred-bg */
-.card-blurred-bg .work-img-bg {
+/* .card-blurred-bg .work-img-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
@@ -1558,7 +1569,211 @@ nav.scrolled { padding: 14px 60px; }
 @keyframes ringExpand {
   0%   { transform: scale(1); opacity: 1; }
   100% { transform: scale(1.5); opacity: 0; }
+} */
+/* جديد  */ 
+
+/* =====================================================
+   SELECTED WORK
+===================================================== */
+#work {
+  padding: 120px 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
 }
+#work::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.work-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* TICKER */
+.work-ticker-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin-top: 70px;
+  cursor: grab;
+}
+.work-ticker-wrapper:active {
+  cursor: grabbing;
+}
+
+.work-ticker-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 0 60px;
+  will-change: transform;
+  user-select: none;
+}
+
+.work-ticker-wrapper::before,
+.work-ticker-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 100px;
+  z-index: 3;
+  pointer-events: none;
+}
+.work-ticker-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), transparent);
+}
+.work-ticker-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), transparent);
+}
+
+/* CARD */
+.work-card {
+  flex-shrink: 0;
+  width: 400px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  overflow: hidden;
+  transition: border-color 0.4s, transform 0.4s;
+}
+.work-card:hover {
+  border-color: var(--border);
+  transform: translateY(-6px);
+}
+
+/* MEDIA */
+.work-media {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: var(--bg3);
+}
+
+.work-video-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  z-index: 5;
+}
+
+.work-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(0.95) contrast(1.05) brightness(0.95);
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+.work-card:hover .work-img {
+  transform: scale(1.08);
+  filter: saturate(1.05) contrast(1.05) brightness(1.05);
+}
+
+.work-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6,11,18,0) 40%, rgba(6,11,18,0.75) 100%);
+  pointer-events: none;
+}
+
+/* خلفية مموهة - بس للكارد اللي معاه كلاس card-blurred-bg */
+.card-blurred-bg .work-img-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(25px) brightness(0.5) saturate(1.2);
+  transform: scale(1.15);
+  z-index: 0;
+}
+
+.card-blurred-bg .work-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.card-blurred-bg:hover .work-img {
+  transform: scale(1.03);
+}
+
+.ai-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(6,11,18,0.85);
+  border: 1px solid rgba(14,165,233,0.3);
+  backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blue-light);
+  z-index: 2;
+}
+.ai-dot {
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--blue);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px; height: 60px;
+  background: rgba(14,165,233,0.15);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(14,165,233,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  z-index: 2;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.work-card:hover .play-btn { opacity: 1; }
+.play-btn svg { margin-left: 2px; }
+.play-btn:hover {
+  background: var(--blue);
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 30px rgba(14,165,233,0.5);
+}
+.play-btn-ring {
+  position: absolute;
+  inset: -7px;
+  border: 1.5px solid rgba(14,165,233,0.4);
+  border-radius: 50%;
+  animation: ringExpand 2s ease-out infinite;
+}
+@keyframes ringExpand {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
 
 /* CONTENT */
 .work-content { padding: 28px 26px 30px; }

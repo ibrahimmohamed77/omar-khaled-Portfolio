@@ -199,20 +199,87 @@ contactCards.forEach((card, i) => {
 });
 
 // WORK TICKER - يدخل من اليمين الأول، وبعدين يكمل اللوب
-const workTrack = document.getElementById('workTrack');
+// const workTrack = document.getElementById('workTrack');
 
-if (workTrack) {
-  // انتظر شوية بعد تحميل الصفحة، ثم حركه لمكانه الطبيعي
-  setTimeout(() => {
-    workTrack.style.transition = 'transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1)';
-    workTrack.style.transform = 'translateX(0)';
+// if (workTrack) {
+//   // انتظر شوية بعد تحميل الصفحة، ثم حركه لمكانه الطبيعي
+//   setTimeout(() => {
+//     workTrack.style.transition = 'transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1)';
+//     workTrack.style.transform = 'translateX(0)';
 
-    // بعد ما يوصل مكانه، شغّل اللوب العادي
-    setTimeout(() => {
-      workTrack.style.transition = '';
-      workTrack.classList.add('entered');
-    }, 1200);
-  }, 300);
+//     // بعد ما يوصل مكانه، شغّل اللوب العادي
+//     setTimeout(() => {
+//       workTrack.style.transition = '';
+//       workTrack.classList.add('entered');
+//     }, 1200);
+//   }, 300);
+// } 
+
+// WORK TICKER - حركة أوتوماتيك + تحكم بالسحب (Drag)
+const workWrapper = document.querySelector('.work-ticker-wrapper');
+const workTrackEl = document.getElementById('workTrack');
+
+if (workWrapper && workTrackEl) {
+
+  let posX = 0;
+  const speed = 1.5;
+  let isDragging = false;
+  let startX = 0;
+  let dragStartPos = 0;
+  let isPaused = false;
+
+  const halfWidth = () => workTrackEl.scrollWidth / 2;
+
+  function autoScroll() {
+    if (!isDragging && !isPaused) {
+      posX -= speed;
+      if (Math.abs(posX) >= halfWidth()) {
+        posX = 0;
+      }
+      workTrackEl.style.transform = `translateX(${posX}px)`;
+    }
+    requestAnimationFrame(autoScroll);
+  }
+  requestAnimationFrame(autoScroll);
+
+  workWrapper.addEventListener('mouseenter', () => { isPaused = true; });
+  workWrapper.addEventListener('mouseleave', () => { isPaused = false; });
+
+  workWrapper.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.pageX;
+    dragStartPos = posX;
+    workWrapper.style.cursor = 'grabbing';
+  });
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    workWrapper.style.cursor = 'grab';
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.pageX - startX;
+    posX = dragStartPos + dx;
+    if (posX > 0) posX = 0;
+    if (posX < -halfWidth()) posX = -halfWidth();
+    workTrackEl.style.transform = `translateX(${posX}px)`;
+  });
+
+  workWrapper.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    startX = e.touches[0].pageX;
+    dragStartPos = posX;
+  });
+  workWrapper.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+  workWrapper.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const dx = e.touches[0].pageX - startX;
+    posX = dragStartPos + dx;
+    if (posX > 0) posX = 0;
+    if (posX < -halfWidth()) posX = -halfWidth();
+    workTrackEl.style.transform = `translateX(${posX}px)`;
+  });
 }
 
 // REVIEWS - cards animation
@@ -246,3 +313,24 @@ if (showreelBtn && showreelVideo) {
     showreelBtn.style.display = 'none';
   });
 }
+
+// WORK CARDS - تشغيل الفيديو جوا كل كارد عند الضغط على Play
+document.querySelectorAll('.work-media .play-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const videoUrl = btn.getAttribute('data-video');
+    const media = btn.closest('.work-media');
+    const iframe = media.querySelector('.work-video-embed');
+    const img = media.querySelector('.work-img');
+    const overlay = media.querySelector('.work-media-overlay');
+    const badge = media.querySelector('.ai-badge');
+
+    if (iframe && videoUrl) {
+      iframe.src = videoUrl;
+      iframe.style.display = 'block';
+      if (img) img.style.display = 'none';
+      if (overlay) overlay.style.display = 'none';
+      if (badge) badge.style.display = 'none';
+      btn.style.display = 'none';
+    }
+  });
+});
